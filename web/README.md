@@ -1,6 +1,7 @@
 # Jiraya Web
 
-Phase 2C introduces the first user-configurable automation surface.
+The Next.js frontend provides account sign-in, service connections, and the
+automation builder. The FastAPI backend handles the connected workflows.
 
 ## Local development
 
@@ -19,8 +20,14 @@ npm install
 npm run dev
 ```
 
+On macOS or Linux, replace `Copy-Item` with `cp .env.local.example .env.local`.
+The example points the frontend at a backend running on `127.0.0.1:8000`;
+update `.env.local` if your backend runs elsewhere.
+
 Open `http://127.0.0.1:3000`. Create an account/sign in, then connect services through the first-run connection screen.
 
-The UI stores automation definitions through the FastAPI `/automations` API. The current vertical slice supports Gmail as the first source, deterministic sender/subject/body filters, a Nemotron semantic condition, user context, action configuration, approval policy, and a live match preview against the latest unread Gmail message.
+The UI stores automation definitions through the FastAPI `/automations` API.
+Gmail automations support sender/subject/body filters, a semantic condition,
+user context, action configuration, approval policy, and a match preview.
 
 The existing Verifier -> Reconciliator -> Obligation pipeline remains backend-owned; the visual nodes expose that lifecycle instead of delegating orchestration to n8n.
